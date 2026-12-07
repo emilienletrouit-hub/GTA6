@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VICE HORIZON — Open World</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Écran de chargement -->
+  <div id="loading">
+    <div class="loading-inner">
+      <h1>VICE HORIZON</h1>
+      <div class="loading-bar"><div id="loading-fill"></div></div>
+      <p id="loading-text">Initialisation...</p>
+    </div>
+  </div>
+
+  <!-- Menu principal -->
+  <div id="main-menu" class="hidden">
+    <div class="menu-left">
+      <h1 class="game-title">VICE<br><span>HORIZON</span></h1>
+      <nav class="menu-nav">
+        <button id="btn-new">NOUVELLE PARTIE</button>
+        <button id="btn-continue">CONTINUER</button>
+        <button id="btn-settings-menu">PARAMÈTRES</button>
+        <button id="btn-credits">CRÉDITS</button>
+      </nav>
+      <p class="menu-hint">ZQSD/WASD • Souris • E interagir • F sortir • C caméra • ÉCHAP pause</p>
+    </div>
+  </div>
+
+  <!-- Panneau paramètres -->
+  <div id="panel-settings" class="panel hidden">
+    <h2>PARAMÈTRES</h2>
+    <div class="panel-scroll">
+      <div class="setting-row">
+        <label>Qualité graphique (appliquée aux nouvelles zones)</label>
+        <select id="set-quality"></select>
+      </div>
+      <div class="setting-row">
+        <label>Volume général</label>
+        <input type="range" id="set-master" min="0" max="1" step="0.05"><span id="set-master-val"></span>
+      </div>
+      <div class="setting-row">
+        <label>Effets sonores</label>
+        <input type="range" id="set-sfx" min="0" max="1" step="0.05"><span id="set-sfx-val"></span>
+      </div>
+      <div class="setting-row">
+        <label>Musique</label>
+        <input type="range" id="set-music" min="0" max="1" step="0.05"><span id="set-music-val"></span>
+      </div>
+      <div class="setting-row">
+        <label>Sensibilité souris</label>
+        <input type="range" id="set-sens" min="0.3" max="2.5" step="0.1"><span id="set-sens-val"></span>
+      </div>
+      <div class="setting-row">
+        <label>Champ de vision</label>
+        <input type="range" id="set-fov" min="55" max="100" step="1"><span id="set-fov-val"></span>
+      </div>
+      <h3>Commandes (cliquer puis presser une touche)</h3>
+      <div id="keybind-list"></div>
+      <button data-back class="btn-back">RETOUR</button>
+    </div>
+  </div>
+
+  <!-- Panneau crédits -->
+  <div id="panel-credits" class="panel hidden">
+    <h2>CRÉDITS</h2>
+    <div class="panel-scroll">
+      <p>VICE HORIZON — un open world jouable dans le navigateur.</p>
+      <p>Moteur : Three.js / WebGL · Audio : Web Audio API (synthèse temps réel)</p>
+      <p>Ville, véhicules, personnages et textures : génération procédurale.</p>
+      <p>Inspiré par l'esthétique de Miami et Vice City.</p>
+      <button data-back class="btn-back">RETOUR</button>
+    </div>
+  </div>
+
+  <!-- Menu pause -->
+  <div id="pause-menu" class="hidden">
+    <div class="pause-box">
+      <h2>PAUSE</h2>
+      <button id="btn-resume">REPRENDRE</button>
+      <button id="btn-save">SAUVEGARDER</button>
+      <button id="btn-pause-settings">PARAMÈTRES</button>
+      <button id="btn-quit">MENU PRINCIPAL</button>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div id="hud" class="hidden">
+    <div id="minimap-box">
+      <canvas id="minimap-canvas" width="180" height="180"></canvas>
+      <div id="hud-time">00:00</div>
+    </div>
+    <div id="hud-right">
+      <div id="hud-money">$0</div>
+      <div id="hud-stars"></div>
+      <div id="hud-health"><div id="hud-health-bar"></div></div>
+    </div>
+    <div id="hud-speed-box">
+      <span id="hud-speed">0</span><span class="unit">km/h</span>
+      <div id="hud-vehicle"></div>
+    </div>
+    <div id="prompt" style="display:none"></div>
+    <div id="toast" class="hidden"></div>
+  </div>
+
+  <div id="fullscreen-flash"></div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

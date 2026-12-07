@@ -4,9 +4,15 @@ Jeu 3D open world inspiré de GTA VI / Vice City, écrit en JavaScript + Three.j
 Ville procédurale, circulation IA, piétons, police 5 étoiles, cycle jour/nuit, météo dynamique,
 audio spatialisé synthétisé — sans aucun asset externe (tout est généré au lancement).
 
-## Lancer le jeu
+## Lancer le jeu (3 méthodes)
 
-Les modules ES nécessitent un petit serveur local (pas d'ouverture directe du fichier) :
+**1. Zéro installation (recommandé)** — double-cliquez sur **`LANCE-MOI.html`**
+(à la racine du dépôt) : le jeu s'ouvre dans le navigateur, rien à installer.
+
+**2. Lanceur Windows** — double-cliquez sur **`LANCE-MOI.bat`** (racine) :
+it démarre un serveur local sans dépendance (PowerShell pur) et ouvre le jeu.
+
+**3. Manuel** :
 
 ```bash
 cd game
@@ -14,7 +20,7 @@ python -m http.server 8000
 ```
 
 Puis ouvrir http://localhost:8000 dans Chrome/Edge/Firefox (PC, GPU recommandé).
-Une connexion internet est requise au premier chargement (Three.js via CDN).
+Une connexion internet est requise au chargement (Three.js via CDN).
 
 ## Commandes (reconfigurables dans Paramètres)
 
@@ -50,6 +56,8 @@ Une connexion internet est requise au premier chargement (Three.js via CDN).
 ## Architecture
 
 ```
+LANCE-MOI.html          version 1 fichier, double-clic direct (zéro install)
+LANCE-MOI.bat           lanceur Windows (serveur local + navigateur)
 game/
   index.html        structure + importmap + HUD/menus
   style.css         interface (esthétique AAA)
@@ -68,7 +76,10 @@ game/
     ui.js           HUD, minimap, menus, paramètres
     input.js        clavier/souris + remapping
     constants.js    constantes partagées
+  server.ps1        serveur local sans dépendance (utilisé par LANCE-MOI.bat)
   assets/           (réservé : modèles/textures/sons — tout est procédural)
+tools/
+  build_standalone.mjs   régénère LANCE-MOI.html depuis game/
 ```
 
 ## Sauvegarde
